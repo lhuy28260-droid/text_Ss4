@@ -11,7 +11,7 @@ create table Products(
     product_name varchar(100) not null,
     price decimal(15,2) not null check(price > 0),
     stock int not null check(stock >=0),
-    category_id int not null
+    foreign key (category_id) references Categories(category_id)
 );
 
 insert into Categories(category_name) 
